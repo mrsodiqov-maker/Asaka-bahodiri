@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASAKA BAHODIRI x/k</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=Roboto:wght@300;400;700&family=Open+Sans:wght@300;400;700&family=Montserrat:wght@300;400;700&family=Lato:wght@300;400;700&family=Raleway:wght@300;400;700&family=Oswald:wght@300;400;700&family=Merriweather:wght@300;400;700&family=Nunito:wght@300;400;700&family=Poppins:wght@300;400;700&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a84c;--dark:#0d0d0d;--mid:#1a1a1a;--light:#f7f4ef;--text-muted:#888;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--light);color:var(--dark);font-family:'DM Sans',sans-serif;font-weight:300;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:18px 6%;background:rgba(247,244,239,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,168,76,.2);transition:box-shadow .3s;}
+nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.08);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo img{height:44px;object-fit:contain;}
+.nav-logo-text{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--dark);}
+nav ul{list-style:none;display:flex;gap:36px;}
+nav a{text-decoration:none;color:var(--dark);font-size:14px;font-weight:500;position:relative;padding-bottom:2px;}
+nav a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;background:var(--gold);transition:width .3s;}
+nav a:hover::after{width:100%;}
+
+header{height:100vh;background:var(--dark);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80') center/cover no-repeat;opacity:.35;animation:zoomOut 12s ease forwards;}
+@keyframes zoomOut{from{transform:scale(1.08);}to{transform:scale(1);}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(13,13,13,.3),rgba(13,13,13,.7));}
+.hero-content{position:relative;text-align:center;color:white;animation:fadeUp .9s .2s both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+.hero-tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-size:11px;font-weight:500;letter-spacing:3px;text-transform:uppercase;padding:6px 18px;border-radius:2px;margin-bottom:28px;}
+.hero-content h1{font-family:'Playfair Display',serif;font-size:clamp(44px,7vw,86px);font-weight:900;line-height:1.08;margin-bottom:20px;}
+.hero-content h1 span{color:var(--gold);}
+.hero-content p{font-size:clamp(15px,2vw,20px);color:rgba(255,255,255,.72);max-width:520px;margin:0 auto 40px;line-height:1.7;}
+.btn-primary{display:inline-block;padding:15px 42px;background:var(--gold);color:var(--dark);text-decoration:none;font-size:14px;font-weight:500;border-radius:3px;transition:background .25s,transform .2s;}
+.btn-primary:hover{background:#b8943e;transform:translateY(-2px);}
+.scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:rgba(255,255,255,.4);font-size:11px;letter-spacing:2px;text-transform:uppercase;animation:bounce 2s infinite;}
+.scroll-hint::before{content:'';width:1px;height:40px;background:rgba(255,255,255,.3);}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(8px);}}
+
+section{padding:110px 8%;}
+.section-label{font-size:11px;font-weight:500;letter-spacing:3.5px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,52px);font-weight:700;line-height:1.15;margin-bottom:20px;}
+.section-sub{color:var(--text-muted);font-size:16px;max-width:560px;line-height:1.75;}
+
+#about{background:white;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-img-wrap{position:relative;}
+.about-img-wrap img{width:100%;border-radius:6px;display:block;object-fit:cover;height:480px;}
+.about-badge{position:absolute;bottom:-24px;right:-24px;background:var(--gold);color:var(--dark);width:110px;height:110px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;box-shadow:0 8px 30px rgba(201,168,76,.4);}
+.about-badge .num{font-size:32px;line-height:1;}
+.about-badge .lbl{font-size:11px;font-weight:400;letter-spacing:1px;}
+.stat-row{display:flex;gap:40px;margin-top:40px;padding-top:40px;border-top:1px solid #eee;}
+.stat-item .stat-num{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:var(--gold);}
+.stat-item .stat-lbl{font-size:13px;color:var(--text-muted);margin-top:4px;}
+
+#services{background:var(--light);}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:60px;}
+.service-card{background:white;padding:38px 34px;border-radius:8px;border:1px solid #ebebeb;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden;}
+.service-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--gold);transition:height .4s;}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.07);}
+.service-card:hover::before{height:100%;}
+.card-icon{font-size:32px;margin-bottom:20px;display:block;}
+.service-card h3{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:12px;}
+.service-card p{color:var(--text-muted);font-size:14px;line-height:1.7;}
+
+#products{background:var(--dark);color:white;}
+#products .section-sub{color:rgba(255,255,255,.5);}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:60px;}
+.product-card{background:var(--mid);border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.06);transition:transform .3s,box-shadow .3s;}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.product-img{height:180px;background:linear-gradient(135deg,#222,#333);display:flex;align-items:center;justify-content:center;font-size:48px;}
+.product-info{padding:28px;}
+.product-info h3{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:10px;}
+.product-info p{color:rgba(255,255,255,.45);font-size:14px;line-height:1.7;}
+.product-tag{display:inline-block;margin-top:16px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,76,.3);padding:4px 12px;border-radius:2px;}
+
+#gallery{background:white;}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:60px;}
+.gallery-item{position:relative;border-radius:6px;overflow:hidden;}
+.gallery-item img{width:100%;height:260px;object-fit:cover;display:block;transition:transform .4s;}
+.gallery-item:first-child{grid-column:1/3;}
+.gallery-item:first-child img{height:340px;}
+.gallery-item:hover img{transform:scale(1.04);}
+
+#contact{background:var(--dark);color:white;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+#contact .section-sub{color:rgba(255,255,255,.5);}
+.contact-detail{margin-top:40px;display:flex;flex-direction:column;gap:20px;}
+.contact-detail a{text-decoration:none;color:rgba(255,255,255,.6);font-size:15px;display:flex;align-items:center;gap:12px;transition:color .2s;}
+.contact-detail a:hover{color:var(--gold);}
+.contact-detail .icon{width:38px;height:38px;border:1px solid rgba(255,255,255,.12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.form-group{margin-bottom:18px;}
+.form-group input,.form-group textarea{width:100%;padding:15px 18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:5px;color:white;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .25s;resize:none;}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,.3);}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--gold);}
+.btn-submit{width:100%;padding:16px;background:var(--gold);color:var(--dark);border:none;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;transition:background .25s;}
+.btn-submit:hover{background:#b8943e;}
+
+.social-bar{background:#111;text-align:center;padding:50px 8%;}
+.social-bar h3{font-family:'Playfair Display',serif;font-size:22px;color:white;margin-bottom:28px;}
+.social-links{display:flex;justify-content:center;gap:20px;}
+.social-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:rgba(255,255,255,.6);font-size:14px;padding:12px 22px;border:1px solid rgba(255,255,255,.1);border-radius:4px;transition:color .25s,border-color .25s,background .25s;}
+.social-link:hover{color:white;border-color:var(--gold);}
+.social-link img{width:20px;}
+footer{background:#000;color:rgba(255,255,255,.35);text-align:center;padding:22px;font-size:13px;}
+footer span{color:var(--gold);}
+
+/* ── ADMIN BAR ── */
+.admin-bar{position:fixed;bottom:24px;right:24px;display:flex;gap:8px;z-index:9999;flex-wrap:wrap;max-width:320px;justify-content:flex-end;}
+.admin-bar button{padding:9px 16px;border:none;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;}
+#adminLoginBtn{background:#222;color:white;border:1px solid rgba(255,255,255,.2);}
+#saveBtn{background:#22c55e;color:white;display:none;}
+#logoutBtn{background:#ef4444;color:white;display:none;}
+#changeLogoBtn{position:fixed;top:14px;right:14px;z-index:9999;padding:8px 14px;background:#3b82f6;color:white;border:none;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;display:none;}
+
+/* ── EDITABLE ── */
+.editable{outline:2px dashed var(--gold)!important;outline-offset:3px;cursor:text;position:relative;}
+
+/* ── STYLE TOOLBAR (appears on hover over editable in admin) ── */
+.style-toolbar{display:none;position:absolute;top:-46px;left:0;background:#1a1a1a;border:1px solid #444;border-radius:6px;padding:5px 8px;gap:6px;z-index:20000;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.5);}
+.admin-mode .editable:hover .style-toolbar,
+.admin-mode .editable:focus-within .style-toolbar{display:flex;align-items:center;}
+.style-toolbar select,.style-toolbar input[type=color],.style-toolbar input[type=number]{background:#2a2a2a;border:1px solid #555;border-radius:3px;color:white;font-size:11px;padding:2px 4px;cursor:pointer;height:24px;}
+.style-toolbar select{max-width:130px;}
+.style-toolbar input[type=number]{width:52px;}
+.style-toolbar input[type=color]{width:28px;padding:1px 2px;}
+.style-toolbar .tb-label{color:#888;font-size:10px;letter-spacing:.5px;}
+.style-toolbar .tb-sep{width:1px;background:#444;height:16px;}
+.style-toolbar button{background:#333;border:none;border-radius:3px;color:white;font-size:11px;padding:3px 7px;cursor:pointer;height:24px;}
+.style-toolbar button:hover{background:#555;}
+.style-toolbar button.active{background:var(--gold);color:#000;}
+
+/* ── IMG TOOLBAR ── */
+.img-wrap{position:relative;display:inline-block;width:100%;}
+.img-toolbar{display:none;position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#1a1a1a;border:1px solid #444;border-radius:8px;padding:8px 12px;gap:8px;z-index:20000;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.5);}
+.admin-mode .img-wrap:hover .img-toolbar{display:flex;align-items:center;}
+.img-toolbar select,.img-toolbar input[type=color],.img-toolbar input[type=range],.img-toolbar input[type=number]{background:#2a2a2a;border:1px solid #555;border-radius:3px;color:white;font-size:11px;padding:2px 5px;cursor:pointer;height:26px;}
+.img-toolbar select{max-width:120px;}
+.img-toolbar input[type=range]{width:70px;}
+.img-toolbar input[type=number]{width:50px;}
+.img-toolbar .tb-label{color:#888;font-size:10px;}
+.img-toolbar button{background:#3b82f6;border:none;border-radius:3px;color:white;font-size:11px;padding:3px 9px;cursor:pointer;height:26px;}
+.img-toolbar button.danger{background:#ef4444;}
+
+/* ── CARD ADMIN BTNS ── */
+.card-admin-btns{display:none;position:absolute;top:8px;right:8px;gap:6px;z-index:10;}
+.admin-mode .card-admin-btns{display:flex;}
+.cab{border:none;border-radius:4px;font-size:11px;padding:4px 9px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;}
+.cab-edit{background:#f59e0b;color:#000;}
+.cab-del{background:#ef4444;color:white;}
+
+.add-card-btn{display:none;width:100%;padding:18px;border:2px dashed rgba(201,168,76,.5);background:transparent;color:var(--gold);font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;border-radius:8px;cursor:pointer;margin-top:16px;transition:border-color .2s,background .2s;}
+.add-card-btn:hover{border-color:var(--gold);background:rgba(201,168,76,.06);}
+.admin-mode .add-card-btn{display:block;}
+
+.gallery-add-btn{display:none;height:260px;border:2px dashed rgba(201,168,76,.5);background:transparent;color:var(--gold);font-size:40px;border-radius:6px;cursor:pointer;align-items:center;justify-content:center;transition:background .2s;width:100%;}
+.gallery-add-btn:hover{background:rgba(201,168,76,.06);}
+.admin-mode .gallery-add-btn{display:flex;}
+
+.gallery-del-btn{position:absolute;top:8px;right:8px;background:#ef4444;color:white;border:none;border-radius:4px;font-size:16px;width:28px;height:28px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:5;}
+.admin-mode .gallery-del-btn{display:flex;}
+
+.about-img-edit-btn{display:none;position:absolute;inset:0;background:rgba(0,0,0,.5);color:white;border:none;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;border-radius:6px;align-items:center;justify-content:center;gap:8px;}
+.admin-mode .about-img-edit-btn{display:flex;}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:10000;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:white;border-radius:12px;padding:36px;width:90%;max-width:500px;position:relative;max-height:90vh;overflow-y:auto;}
+.modal h3{font-family:'Playfair Display',serif;font-size:22px;margin-bottom:24px;}
+.modal input,.modal textarea,.modal select{width:100%;padding:11px 13px;border:1px solid #ddd;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:14px;margin-bottom:12px;outline:none;}
+.modal input:focus,.modal textarea:focus{border-color:var(--gold);}
+.modal textarea{resize:none;height:80px;}
+.modal-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:8px;}
+.modal-btns button{padding:10px 24px;border:none;border-radius:5px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;}
+.modal-cancel{background:#eee;color:#333;}
+.modal-save{background:var(--gold);color:var(--dark);}
+.modal-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:#999;}
+
+@media(max-width:900px){#about,#contact{grid-template-columns:1fr;gap:50px;}.gallery-grid{grid-template-columns:1fr 1fr;}.gallery-item:first-child{grid-column:1/3;}nav ul{gap:18px;}}
+@media(max-width:600px){nav ul{display:none;}section{padding:80px 5%;}.gallery-grid{grid-template-columns:1fr;}.gallery-item:first-child{grid-column:auto;}.social-links{flex-direction:column;align-items:center;}}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a class="nav-logo" href="#">
+    <img id="siteLogo" src="logo.png" onerror="this.style.display='none'" alt="Logo">
+    <span class="nav-logo-text">ASAKA BAHODIRI</span>
+  </a>
+  <ul>
+    <li><a href="#about">Biz haqimizda</a></li>
+    <li><a href="#services">Xizmatlar</a></li>
+    <li><a href="#products">Mahsulotlar</a></li>
+    <li><a href="#gallery">Galereya</a></li>
+    <li><a href="#contact">Aloqa</a></li>
+  </ul>
+</nav>
+
+<header>
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-tag" id="heroTag">2004 yildan buyon</div>
+    <h1 id="heroTitle">ASAKA<br><span>BAHODIRI</span></h1>
+    <p id="heroSubtitle">Ishonchli hamkor, sifatli mahsulot — biz bilan ishlang va farqni his eting.</p>
+    <a href="#contact" class="btn-primary">Bog'lanish</a>
+  </div>
+  <div class="scroll-hint">Pastga</div>
+</header>
+
+<section id="about">
+  <div class="about-img-wrap">
+    <div class="img-wrap" id="aboutImgWrap">
+      <img id="aboutImg" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80" alt="Kompaniya">
+      <div class="img-toolbar">
+        <span class="tb-label">Ramka:</span>
+        <select onchange="applyImgBorder('aboutImg',this.value)">
+          <option value="none">Yo'q</option>
+          <option value="2px solid #c9a84c">Oltin</option>
+          <option value="3px solid #ffffff">Oq</option>
+          <option value="3px solid #000000">Qora</option>
+          <option value="2px dashed #c9a84c">Nuqtali oltin</option>
+          <option value="4px double #c9a84c">Ikki qator</option>
+        </select>
+        <span class="tb-label">Burchak:</span>
+        <input type="number" value="6" min="0" max="200" onchange="applyImgRadius('aboutImg',this.value+'px')" style="width:50px">
+        <span class="tb-label">Soya:</span>
+        <select onchange="applyImgShadow('aboutImg',this.value)">
+          <option value="none">Yo'q</option>
+          <option value="0 4px 20px rgba(0,0,0,.2)">Yengil</option>
+          <option value="0 8px 40px rgba(0,0,0,.4)">O'rtacha</option>
+          <option value="0 16px 60px rgba(0,0,0,.7)">Kuchli</option>
+          <option value="0 0 0 6px #c9a84c">Oltin chegara</option>
+        </select>
+        <button onclick="document.getElementById('aboutImgUpload').click()">🖼 O'zgartirish</button>
+      </div>
+    </div>
+    <button class="about-img-edit-btn" onclick="document.getElementById('aboutImgUpload').click()">🖼 Rasmni o'zgartirish</button>
+    <div class="about-badge">
+      <span class="num" id="badgeNum">20+</span>
+      <span class="lbl">yil tajriba</span>
+    </div>
+  </div>
+  <div class="about-text">
+    <p class="section-label" id="aboutLabel">Biz haqimizda</p>
+    <h2 class="section-title" id="aboutTitle">Ishonch va<br>sifat bilan</h2>
+    <p class="section-sub" id="aboutDesc">"Asaka Bahodiri" xususiy korxonasi 2004 yildan buyon faoliyat olib boradi. Yillar davomida to'plangan tajriba va professional jamoa bilan mijozlarimizga eng yaxshi xizmatni taqdim etamiz.</p>
+    <div class="stat-row">
+      <div class="stat-item"><div class="stat-num" id="stat1num">20+</div><div class="stat-lbl" id="stat1lbl">Yil tajriba</div></div>
+      <div class="stat-item"><div class="stat-num" id="stat2num">500+</div><div class="stat-lbl" id="stat2lbl">Mijozlar</div></div>
+      <div class="stat-item"><div class="stat-num" id="stat3num">100%</div><div class="stat-lbl" id="stat3lbl">Sifat kafolati</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <p class="section-label" style="text-align:center" id="servicesLabel">Nima taklif qilamiz</p>
+  <h2 class="section-title" style="text-align:center;max-width:none" id="servicesTitle">Bizning Xizmatlar</h2>
+  <div class="services-grid" id="servicesGrid">
+    <div class="service-card" data-id="s1">
+      <div class="card-admin-btns"><button class="cab cab-edit" onclick="editCard('service','s1')">✏️ Tahrir</button><button class="cab cab-del" onclick="deleteCard('s1')">🗑</button></div>
+      <span class="card-icon">⚙️</span><h3>Xizmat 1</h3>
+      <p>Bu yerda xizmat tavsifi yoziladi. Mijozlarga qanday yordam berishingizni qisqacha izohlang.</p>
+    </div>
+    <div class="service-card" data-id="s2">
+      <div class="card-admin-btns"><button class="cab cab-edit" onclick="editCard('service','s2')">✏️ Tahrir</button><button class="cab cab-del" onclick="deleteCard('s2')">🗑</button></div>
+      <span class="card-icon">🏗️</span><h3>Xizmat 2</h3>
+      <p>Bu yerda xizmat tavsifi yoziladi. Mijozlarga qanday yordam berishingizni qisqacha izohlang.</p>
+    </div>
+    <div class="service-card" data-id="s3">
+      <div class="card-admin-btns"><button class="cab cab-edit" onclick="editCard('service','s3')">✏️ Tahrir</button><button class="cab cab-del" onclick="deleteCard('s3')">🗑</button></div>
+      <span class="card-icon">🤝</span><h3>Xizmat 3</h3>
+      <p>Bu yerda xizmat tavsifi yoziladi. Mijozlarga qanday yordam berishingizni qisqacha izohlang.</p>
+    </div>
+  </div>
+  <button class="add-card-btn" onclick="addCard('service')">＋ Xizmat qo'shish</button>
+</section>
+
+<section id="products">
+  <p class="section-label" id="productsLabel">Assortimentimiz</p>
+  <h2 class="section-title" id="productsTitle">Mahsulotlar</h2>
+  <p class="section-sub" id="productsDesc">Yuqori sifatli mahsulotlarimiz bilan tanishing.</p>
+  <div class="products-grid" id="productsGrid">
+    <div class="product-card" data-id="p1">
+      <div class="product-img">📦</div>
+      <div class="product-info">
+        <div class="card-admin-btns" style="position:relative;top:auto;right:auto;justify-content:flex-end;margin-bottom:8px;"><button class="cab cab-edit" onclick="editCard('product','p1')">✏️ Tahrir</button><button class="cab cab-del" onclick="deleteCard('p1')">🗑</button></div>
+        <h3>Mahsulot 1</h3><p>Mahsulot haqida qisqacha ma'lumot.</p><span class="product-tag">Batafsil</span>
+      </div>
+    </div>
+    <div class="product-card" data-id="p2">
+      <div class="product-img">🏭</div>
+      <div class="product-info">
+        <div class="card-admin-btns" style="position:relative;top:auto;right:auto;justify-content:flex-end;margin-bottom:8px;"><button class="cab cab-edit" onclick="editCard('product','p2')">✏️ Tahrir</button><button class="cab cab-del" onclick="deleteCard('p2')">🗑</button></div>
+        <h3>Mahsulot 2</h3><p>Mahsulot haqida qisqacha ma'lumot.</p><span class="product-tag">Batafsil</span>
+      </div>
+    </div>
+    <div class="product-card" data-id="p3">
+      <div class="product-img">🔧</div>
+      <div class="product-info">
+        <div class="card-admin-btns" style="position:relative;top:auto;right:auto;justify-content:flex-end;margin-bottom:8px;"><button class="cab cab-edit" onclick="editCard('product','p3')">✏️ Tahrir</button><button class="cab cab-del" onclick="deleteCard('p3')">🗑</button></div>
+        <h3>Mahsulot 3</h3><p>Mahsulot haqida qisqacha ma'lumot.</p><span class="product-tag">Batafsil</span>
+      </div>
+    </div>
+  </div>
+  <button class="add-card-btn" onclick="addCard('product')">＋ Mahsulot qo'shish</button>
+</section>
+
+<section id="gallery">
+  <p class="section-label" id="galleryLabel">Ishlarimiz</p>
+  <h2 class="section-title" id="galleryTitle">Galereya</h2>
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=900&q=80" alt="1"><button class="gallery-del-btn" onclick="deleteGalleryItem(this)">✕</button></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=500&q=80" alt="2"><button class="gallery-del-btn" onclick="deleteGalleryItem(this)">✕</button></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1565008447742-97f6f38c985c?w=500&q=80" alt="3"><button class="gallery-del-btn" onclick="deleteGalleryItem(this)">✕</button></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1530124566582-a618bc2615dc?w=500&q=80" alt="4"><button class="gallery-del-btn" onclick="deleteGalleryItem(this)">✕</button></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?w=500&q=80" alt="5"><button class="gallery-del-btn" onclick="deleteGalleryItem(this)">✕</button></div>
+    <button class="gallery-add-btn" onclick="addGalleryImg()">＋</button>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-info">
+    <p class="section-label" id="contactLabel">Murojaat</p>
+    <h2 class="section-title" id="contactTitle">Biz bilan<br>bog'laning</h2>
+    <p class="section-sub" id="contactDesc">Savol va takliflaringiz uchun quyidagi kanallar orqali murojaat qiling — tez javob beramiz.</p>
+    <div class="contact-detail">
+      <a href="https://t.me/asakabahodiri" target="_blank"><span class="icon">✈️</span>Telegram: @asakabahodiri</a>
+      <a href="https://instagram.com/asakabahodiri" target="_blank"><span class="icon">📸</span>Instagram: @asakabahodiri</a>
+      <a href="https://youtube.com/@asakabahodiri" target="_blank"><span class="icon">▶️</span>YouTube: @asakabahodiri</a>
+    </div>
+  </div>
+  <div class="contact-form">
+    <div class="form-group"><input type="text" placeholder="Ismingiz" id="fname"></div>
+    <div class="form-group"><input type="tel" placeholder="Telefon raqamingiz" id="fphone"></div>
+    <div class="form-group"><textarea rows="5" placeholder="Xabaringiz..." id="fmsg"></textarea></div>
+    <button class="btn-submit" onclick="sendMessage()">Yuborish →</button>
+  </div>
+</section>
+
+<div class="social-bar">
+  <h3>Ijtimoiy tarmoqlarda kuzating</h3>
+  <div class="social-links">
+    <a class="social-link" href="https://t.me/asakabahodiri" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram"> Telegram</a>
+    <a class="social-link" href="https://instagram.com/asakabahodiri" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"> Instagram</a>
+    <a class="social-link" href="https://youtube.com/@asakabahodiri" target="_blank"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube"> YouTube</a>
+  </div>
+</div>
+<footer>© 2026 <span>ASAKA BAHODIRI</span> x/k — Barcha huquqlar himoyalangan.</footer>
+
+<div class="admin-bar">
+  <button id="adminLoginBtn">🔐 Admin</button>
+  <button id="saveBtn">💾 Saqlash</button>
+  <button id="logoutBtn">🚪 Chiqish</button>
+</div>
+<button id="changeLogoBtn">🖼 Logo</button>
+<input type="file" id="logoUpload" accept="image/*" style="display:none">
+<input type="file" id="galleryUpload" accept="image/*" style="display:none">
+<input type="file" id="aboutImgUpload" accept="image/*" style="display:none">
+
+<!-- CARD MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modalTitle">Tahrirlash</h3>
+    <input type="text" id="modalIcon" placeholder="Emoji ikonka (masalan: ⚙️)">
+    <input type="text" id="modalName" placeholder="Sarlavha">
+    <textarea id="modalDesc" placeholder="Tavsif"></textarea>
+    <div class="modal-btns">
+      <button class="modal-cancel" onclick="closeModal()">Bekor</button>
+      <button class="modal-save" onclick="saveModal()">Saqlash</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ADMIN_PASS = '1009';
+let adminMode = false;
+let modalCallback = null;
+let cardIdCounter = 100;
+
+const FONTS = [
+  'Playfair Display','DM Sans','Roboto','Open Sans','Montserrat',
+  'Lato','Raleway','Oswald','Merriweather','Nunito','Poppins','Inter',
+  'Georgia','Times New Roman','Arial','Courier New'
+];
+
+/* ═══ NAVBAR ═══ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>30);
+});
+
+/* ═══ SEND EMAIL ═══ */
+function sendMessage(){
+  const name=document.getElementById('fname').value.trim();
+  const phone=document.getElementById('fphone').value.trim();
+  const msg=document.getElementById('fmsg').value.trim();
+  if(!name||!phone){alert('Ism va telefon raqamingizni kiriting.');return;}
+  const sub=encodeURIComponent('Saytdan yangi murojaat — '+name);
+  const body=encodeURIComponent('Ism: '+name+'\nTelefon: '+phone+'\nXabar: '+(msg||'—'));
+  window.location.href='mailto:mrsodiqov@gmail.com,asakabaxodiri@gmail.com?subject='+sub+'&body='+body;
+}
+
+/* ═══ STYLE TOOLBAR BUILDER ═══ */
+function buildStyleToolbar(el){
+  const tb=document.createElement('div');
+  tb.className='style-toolbar';
+  tb.addEventListener('mousedown',e=>e.stopPropagation());
+
+  // Font family
+  const fontSel=document.createElement('select');
+  fontSel.title='Shrift';
+  fontSel.innerHTML='<option value="">— Shrift —</option>'+FONTS.map(f=>`<option value="${f}">${f}</option>`).join('');
+  fontSel.value=el.style.fontFamily.replace(/['"]/g,'')||'';
+  fontSel.onchange=()=>{el.style.fontFamily=fontSel.value;saveStyles(el);};
+  tb.append(mkLabel('Shrift:'),fontSel);
+
+  tb.appendChild(mkSep());
+
+  // Font size
+  const szInp=document.createElement('input');
+  szInp.type='number'; szInp.min=8; szInp.max=120; szInp.title='O\'lcham (px)';
+  szInp.value=parseInt(el.style.fontSize)||'';
+  szInp.placeholder='px';
+  szInp.onchange=()=>{el.style.fontSize=szInp.value+'px';saveStyles(el);};
+  tb.append(mkLabel('O\'lcham:'),szInp);
+
+  tb.appendChild(mkSep());
+
+  // Color
+  const colorInp=document.createElement('input');
+  colorInp.type='color'; colorInp.title='Rang';
+  colorInp.value=rgbToHex(el.style.color)||'#000000';
+  colorInp.oninput=()=>{el.style.color=colorInp.value;saveStyles(el);};
+  tb.append(mkLabel('Rang:'),colorInp);
+
+  tb.appendChild(mkSep());
+
+  // Bold
+  const boldBtn=document.createElement('button');
+  boldBtn.textContent='B'; boldBtn.title='Qalin';
+  boldBtn.style.fontWeight='bold';
+  if(el.style.fontWeight==='bold'||el.style.fontWeight==='700') boldBtn.classList.add('active');
+  boldBtn.onclick=()=>{
+    const isBold=el.style.fontWeight==='bold'||el.style.fontWeight==='700';
+    el.style.fontWeight=isBold?'normal':'bold';
+    boldBtn.classList.toggle('active',!isBold);
+    saveStyles(el);
+  };
+
+  // Italic
+  const itBtn=document.createElement('button');
+  itBtn.textContent='I'; itBtn.title='Kursiv'; itBtn.style.fontStyle='italic';
+  if(el.style.fontStyle==='italic') itBtn.classList.add('active');
+  itBtn.onclick=()=>{
+    const isIt=el.style.fontStyle==='italic';
+    el.style.fontStyle=isIt?'normal':'italic';
+    itBtn.classList.toggle('active',!isIt);
+    saveStyles(el);
+  };
+
+  // Align
+  const aligns=[['L','left'],['C','center'],['R','right']];
+  const alignBtns=aligns.map(([lbl,val])=>{
+    const b=document.createElement('button');
+    b.textContent=lbl; b.title=val;
+    if(el.style.textAlign===val) b.classList.add('active');
+    b.onclick=()=>{
+      el.style.textAlign=val;
+      alignBtns.forEach(ab=>ab.classList.remove('active'));
+      b.classList.add('active');
+      saveStyles(el);
+    };
+    return b;
+  });
+
+  tb.append(boldBtn,itBtn,mkSep(),...alignBtns);
+
+  // Reset
+  tb.appendChild(mkSep());
+  const resetBtn=document.createElement('button');
+  resetBtn.textContent='↺'; resetBtn.title='Asl holatga qaytarish';
+  resetBtn.onclick=()=>{
+    ['fontFamily','fontSize','color','fontWeight','fontStyle','textAlign'].forEach(p=>el.style[p]='');
+    removeStyles(el);
+  };
+  tb.appendChild(resetBtn);
+
+  return tb;
+}
+
+function mkLabel(t){const s=document.createElement('span');s.className='tb-label';s.textContent=t;return s;}
+function mkSep(){const d=document.createElement('div');d.className='tb-sep';return d;}
+
+function rgbToHex(rgb){
+  if(!rgb||rgb.startsWith('#'))return rgb||'#000000';
+  const r=rgb.match(/\d+/g);
+  if(!r||r.length<3)return '#000000';
+  return '#'+r.slice(0,3).map(v=>parseInt(v).toString(16).padStart(2,'0')).join('');
+}
+
+/* ═══ IMG FRAME HELPERS ═══ */
+function applyImgBorder(id,val){const el=document.getElementById(id);if(el){el.style.border=val;saveImgStyle(id);}}
+function applyImgRadius(id,val){const el=document.getElementById(id);if(el){el.style.borderRadius=val;saveImgStyle(id);}}
+function applyImgShadow(id,val){const el=document.getElementById(id);if(el){el.style.boxShadow=val;saveImgStyle(id);}}
+
+function saveImgStyle(id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  const styles=JSON.parse(localStorage.getItem('ab_imgstyles')||'{}');
+  styles[id]={border:el.style.border,borderRadius:el.style.borderRadius,boxShadow:el.style.boxShadow};
+  localStorage.setItem('ab_imgstyles',JSON.stringify(styles));
+}
+
+function restoreImgStyles(){
+  const styles=JSON.parse(localStorage.getItem('ab_imgstyles')||'{}');
+  Object.entries(styles).forEach(([id,s])=>{
+    const el=document.getElementById(id);
+    if(el){
+      if(s.border)el.style.border=s.border;
+      if(s.borderRadius)el.style.borderRadius=s.borderRadius;
+      if(s.boxShadow)el.style.boxShadow=s.boxShadow;
+    }
+  });
+}
+
+/* ═══ TEXT STYLE SAVE/RESTORE ═══ */
+function saveStyles(el){
+  if(!el.id)return;
+  const all=JSON.parse(localStorage.getItem('ab_styles')||'{}');
+  all[el.id]={
+    fontFamily:el.style.fontFamily||'',
+    fontSize:el.style.fontSize||'',
+    color:el.style.color||'',
+    fontWeight:el.style.fontWeight||'',
+    fontStyle:el.style.fontStyle||'',
+    textAlign:el.style.textAlign||''
+  };
+  localStorage.setItem('ab_styles',JSON.stringify(all));
+}
+
+function removeStyles(el){
+  if(!el.id)return;
+  const all=JSON.parse(localStorage.getItem('ab_styles')||'{}');
+  delete all[el.id];
+  localStorage.setItem('ab_styles',JSON.stringify(all));
+}
+
+function restoreStyles(){
+  const all=JSON.parse(localStorage.getItem('ab_styles')||'{}');
+  Object.entries(all).forEach(([id,s])=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    if(s.fontFamily)el.style.fontFamily=s.fontFamily;
+    if(s.fontSize)el.style.fontSize=s.fontSize;
+    if(s.color)el.style.color=s.color;
+    if(s.fontWeight)el.style.fontWeight=s.fontWeight;
+    if(s.fontStyle)el.style.fontStyle=s.fontStyle;
+    if(s.textAlign)el.style.textAlign=s.textAlign;
+  });
+}
+
+/* ═══ GALLERY IMG FRAME TOOLBAR (per item) ═══ */
+function addGalleryImgToolbar(item){
+  const img=item.querySelector('img');
+  if(!img||item.querySelector('.img-toolbar'))return;
+  const tb=document.createElement('div');
+  tb.className='img-toolbar';
+
+  const bSel=document.createElement('select');
+  bSel.innerHTML='<option value="none">Ramka yo\'q</option><option value="3px solid #c9a84c">Oltin</option><option value="3px solid #fff">Oq</option><option value="3px solid #000">Qora</option><option value="2px dashed #c9a84c">Nuqtali</option><option value="4px double #c9a84c">Ikki qator</option>';
+  bSel.onchange=()=>{img.style.border=bSel.value;};
+
+  const rInp=document.createElement('input');
+  rInp.type='number'; rInp.value=6; rInp.min=0; rInp.max=200; rInp.title='Burchak (px)';
+  rInp.onchange=()=>{img.style.borderRadius=rInp.value+'px';};
+
+  const shSel=document.createElement('select');
+  shSel.innerHTML='<option value="none">Soya yo\'q</option><option value="0 4px 15px rgba(0,0,0,.3)">Yengil</option><option value="0 8px 30px rgba(0,0,0,.5)">O\'rtacha</option><option value="0 0 0 5px #c9a84c">Chegara</option>';
+  shSel.onchange=()=>{img.style.boxShadow=shSel.value;};
+
+  const changeBtn=document.createElement('button');
+  changeBtn.textContent='🖼 O\'zgartirish';
+  changeBtn.onclick=()=>{
+    const fu=document.getElementById('galleryUpload');
+    fu.onchange=e=>{
+      const f=e.target.files[0];
+      if(!f)return;
+      const r=new FileReader();
+      r.onload=ev=>{img.src=ev.target.result;persistData();};
+      r.readAsDataURL(f);
+      fu.value='';
+    };
+    fu.click();
+  };
+
+  tb.append(mkLabel('Ramka:'),bSel,mkLabel('Burchak:'),rInp,mkLabel('Soya:'),shSel,changeBtn);
+  item.appendChild(tb);
+}
+
+/* ═══ CARD EDIT / DELETE / ADD ═══ */
+function editCard(type,id){
+  const card=document.querySelector('[data-id="'+id+'"]');
+  if(!card)return;
+  const icon=card.querySelector('.card-icon')?card.querySelector('.card-icon').textContent:'';
+  const name=card.querySelector('h3')?card.querySelector('h3').textContent:'';
+  const desc=type==='service'?(card.querySelector('p')?card.querySelector('p').textContent:'')
+    :(card.querySelector('.product-info p')?card.querySelector('.product-info p').textContent:'');
+  openModal(type==='service'?'Xizmatni tahrirlash':'Mahsulotni tahrirlash',icon,name,desc,function(ico,nm,ds){
+    if(card.querySelector('.card-icon'))card.querySelector('.card-icon').textContent=ico;
+    if(card.querySelector('h3'))card.querySelector('h3').textContent=nm;
+    if(type==='service'){card.querySelector('p')&&(card.querySelector('p').textContent=ds);}
+    else{card.querySelector('.product-info p')&&(card.querySelector('.product-info p').textContent=ds);}
+    persistData();
+  });
+}
+
+function deleteCard(id){
+  if(!confirm("O'chirishni tasdiqlaysizmi?"))return;
+  const el=document.querySelector('[data-id="'+id+'"]');
+  if(el){el.remove();persistData();}
+}
+
+function addCard(type){
+  openModal(type==='service'?'Yangi xizmat':'Yangi mahsulot','⭐','','',function(ico,nm,ds){
+    const newId=type[0]+(++cardIdCounter);
+    if(type==='service'){
+      const h='<div class="service-card" data-id="'+newId+'" style="position:relative">'+
+        '<div class="card-admin-btns"><button class="cab cab-edit" onclick="editCard(\'service\',\''+newId+'\')">✏️ Tahrir</button>'+
+        '<button class="cab cab-del" onclick="deleteCard(\''+newId+'\')">🗑</button></div>'+
+        '<span class="card-icon">'+(ico||'⭐')+'</span><h3>'+nm+'</h3><p>'+ds+'</p></div>';
+      document.getElementById('servicesGrid').insertAdjacentHTML('beforeend',h);
+    }else{
+      const h='<div class="product-card" data-id="'+newId+'"><div class="product-img">'+(ico||'📦')+'</div>'+
+        '<div class="product-info"><div class="card-admin-btns" style="position:relative;top:auto;right:auto;justify-content:flex-end;margin-bottom:8px;">'+
+        '<button class="cab cab-edit" onclick="editCard(\'product\',\''+newId+'\')">✏️ Tahrir</button>'+
+        '<button class="cab cab-del" onclick="deleteCard(\''+newId+'\')">🗑</button></div>'+
+        '<h3>'+nm+'</h3><p>'+ds+'</p><span class="product-tag">Batafsil</span></div></div>';
+      document.getElementById('productsGrid').insertAdjacentHTML('beforeend',h);
+    }
+    persistData();
+  });
+}
+
+/* ═══ GALLERY ═══ */
+function addGalleryImg(){document.getElementById('galleryUpload').click();}
+
+document.getElementById('galleryUpload').addEventListener('change',function(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const addBtn=document.querySelector('.gallery-add-btn');
+    const wrap=document.createElement('div');
+    wrap.className='gallery-item';
+    wrap.innerHTML='<img src="'+ev.target.result+'" alt="Galereya"><button class="gallery-del-btn" onclick="deleteGalleryItem(this)">✕</button>';
+    document.getElementById('galleryGrid').insertBefore(wrap,addBtn);
+    if(adminMode)addGalleryImgToolbar(wrap);
+    persistData();
+  };
+  reader.readAsDataURL(file);
+  this.value='';
+});
+
+function deleteGalleryItem(btn){
+  if(!confirm("Rasmni o'chirishni tasdiqlaysizmi?"))return;
+  btn.closest('.gallery-item').remove();persistData();
+}
+
+/* ═══ ABOUT IMG ═══ */
+document.getElementById('aboutImgUpload').addEventListener('change',function(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{document.getElementById('aboutImg').src=ev.target.result;persistData();};
+  reader.readAsDataURL(file);this.value='';
+});
+
+/* ═══ LOGO ═══ */
+document.getElementById('changeLogoBtn').onclick=()=>document.getElementById('logoUpload').click();
+document.getElementById('logoUpload').addEventListener('change',function(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const logo=document.getElementById('siteLogo');
+    logo.src=ev.target.result;logo.style.display='block';
+    localStorage.setItem('ab_logo',ev.target.result);
+  };
+  reader.readAsDataURL(file);
+});
+
+/* ═══ MODAL ═══ */
+function openModal(title,icon,name,desc,cb){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalIcon').value=icon||'';
+  document.getElementById('modalName').value=name||'';
+  document.getElementById('modalDesc').value=desc||'';
+  modalCallback=cb;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');modalCallback=null;}
+function saveModal(){
+  if(modalCallback)modalCallback(
+    document.getElementById('modalIcon').value.trim(),
+    document.getElementById('modalName').value.trim(),
+    document.getElementById('modalDesc').value.trim()
+  );
+  closeModal();
+}
+document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+/* ═══ PERSIST ═══ */
+function persistData(){
+  const data={texts:{},aboutImg:document.getElementById('aboutImg').src,services:[],products:[],gallery:[]};
+  const textIds=['heroTag','heroTitle','heroSubtitle','aboutLabel','aboutTitle','aboutDesc',
+    'badgeNum','stat1num','stat1lbl','stat2num','stat2lbl','stat3num','stat3lbl',
+    'servicesLabel','servicesTitle','productsLabel','productsTitle','productsDesc',
+    'galleryLabel','galleryTitle','contactLabel','contactTitle','contactDesc'];
+  textIds.forEach(id=>{const el=document.getElementById(id);if(el)data.texts[id]=el.innerHTML;});
+  document.querySelectorAll('#servicesGrid .service-card').forEach(card=>{
+    data.services.push({id:card.dataset.id,icon:card.querySelector('.card-icon')?card.querySelector('.card-icon').textContent:'⭐',title:card.querySelector('h3')?card.querySelector('h3').textContent:'',desc:card.querySelector('p')?card.querySelector('p').textContent:''});
+  });
+  document.querySelectorAll('#productsGrid .product-card').forEach(card=>{
+    data.products.push({id:card.dataset.id,icon:card.querySelector('.product-img')?card.querySelector('.product-img').textContent:'📦',title:card.querySelector('h3')?card.querySelector('h3').textContent:'',desc:card.querySelector('.product-info p')?card.querySelector('.product-info p').textContent:''});
+  });
+  document.querySelectorAll('#galleryGrid .gallery-item img').forEach(img=>{data.gallery.push(img.src);});
+  localStorage.setItem('ab_data',JSON.stringify(data));
+}
+
+function restoreData(){
+  const raw=localStorage.getItem('ab_data');
+  if(raw){
+    try{
+      const data=JSON.parse(raw);
+      if(data.texts)Object.entries(data.texts).forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.innerHTML=val;});
+      if(data.aboutImg)document.getElementById('aboutImg').src=data.aboutImg;
+      if(data.services&&data.services.length){
+        const grid=document.getElementById('servicesGrid');grid.innerHTML='';
+        data.services.forEach(s=>{
+          grid.insertAdjacentHTML('beforeend','<div class="service-card" data-id="'+s.id+'" style="position:relative">'+
+            '<div class="card-admin-btns"><button class="cab cab-edit" onclick="editCard(\'service\',\''+s.id+'\')">✏️ Tahrir</button>'+
+            '<button class="cab cab-del" onclick="deleteCard(\''+s.id+'\')">🗑</button></div>'+
+            '<span class="card-icon">'+s.icon+'</span><h3>'+s.title+'</h3><p>'+s.desc+'</p></div>');
+        });
+      }
+      if(data.products&&data.products.length){
+        const grid=document.getElementById('productsGrid');grid.innerHTML='';
+        data.products.forEach(p=>{
+          grid.insertAdjacentHTML('beforeend','<div class="product-card" data-id="'+p.id+'"><div class="product-img">'+p.icon+'</div>'+
+            '<div class="product-info"><div class="card-admin-btns" style="position:relative;top:auto;right:auto;justify-content:flex-end;margin-bottom:8px;">'+
+            '<button class="cab cab-edit" onclick="editCard(\'product\',\''+p.id+'\')">✏️ Tahrir</button>'+
+            '<button class="cab cab-del" onclick="deleteCard(\''+p.id+'\')">🗑</button></div>'+
+            '<h3>'+p.title+'</h3><p>'+p.desc+'</p><span class="product-tag">Batafsil</span></div></div>');
+        });
+      }
+      if(data.gallery&&data.gallery.length){
+        const grid=document.getElementById('galleryGrid');
+        grid.querySelectorAll('.gallery-item').forEach(el=>el.remove());
+        const addBtn=grid.querySelector('.gallery-add-btn');
+        data.gallery.forEach(src=>{
+          const wrap=document.createElement('div');
+          wrap.className='gallery-item';
+          wrap.innerHTML='<img src="'+src+'" alt="Galereya"><button class="gallery-del-btn" onclick="deleteGalleryItem(this)">✕</button>';
+          grid.insertBefore(wrap,addBtn);
+        });
+      }
+    }catch(e){console.warn(e);}
+  }
+  restoreStyles();
+  restoreImgStyles();
+  const logo=localStorage.getItem('ab_logo');
+  if(logo){document.getElementById('siteLogo').src=logo;document.getElementById('siteLogo').style.display='block';}
+}
+
+/* ═══ ENABLE / DISABLE ADMIN ═══ */
+function enableAdmin(){
+  adminMode=true;
+  document.body.classList.add('admin-mode');
+
+  const textIds=['heroTag','heroTitle','heroSubtitle','aboutLabel','aboutTitle','aboutDesc',
+    'badgeNum','stat1num','stat1lbl','stat2num','stat2lbl','stat3num','stat3lbl',
+    'servicesLabel','servicesTitle','productsLabel','productsTitle','productsDesc',
+    'galleryLabel','galleryTitle','contactLabel','contactTitle','contactDesc'];
+
+  textIds.forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    el.contentEditable='true';
+    el.classList.add('editable');
+    el.style.position='relative';
+    // add toolbar if not already there
+    if(!el.querySelector('.style-toolbar')){
+      el.appendChild(buildStyleToolbar(el));
+    }
+  });
+
+  // Gallery img toolbars
+  document.querySelectorAll('#galleryGrid .gallery-item').forEach(item=>{
+    addGalleryImgToolbar(item);
+  });
+
+  document.getElementById('saveBtn').style.display='inline-block';
+  document.getElementById('logoutBtn').style.display='inline-block';
+  document.getElementById('changeLogoBtn').style.display='block';
+}
+
+function disableAdmin(){
+  adminMode=false;
+  document.body.classList.remove('admin-mode');
+  document.querySelectorAll('[contenteditable="true"]').forEach(el=>{
+    el.contentEditable='false';
+    el.classList.remove('editable');
+  });
+  document.querySelectorAll('.style-toolbar').forEach(tb=>tb.remove());
+  document.getElementById('saveBtn').style.display='none';
+  document.getElementById('logoutBtn').style.display='none';
+  document.getElementById('changeLogoBtn').style.display='none';
+}
+
+document.getElementById('adminLoginBtn').onclick=function(){
+  const pass=prompt('Admin kodini kiriting:');
+  if(pass===ADMIN_PASS){enableAdmin();alert('✅ Admin rejimi yoqildi');}
+  else if(pass!==null)alert("❌ Noto'g'ri kod");
+};
+document.getElementById('logoutBtn').onclick=function(){disableAdmin();alert('Admin rejimidan chiqdingiz');};
+document.getElementById('saveBtn').onclick=function(){persistData();alert('✅ Barcha o\'zgarishlar saqlandi!');};
+
+restoreData();
+</script>
+</body>
+</html>
